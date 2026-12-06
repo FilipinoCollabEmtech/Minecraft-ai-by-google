@@ -1,0 +1,6 @@
+{
+  "name": "Minecraft AI · Control Deck",
+  "description": "Control Deck UI, Node.js bot core, and Three.js 3D World Viewer migrated from FilipinoCollabEmtech/minecraft-ai-bot.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

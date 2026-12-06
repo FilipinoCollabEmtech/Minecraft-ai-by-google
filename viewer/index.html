@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Viewer · Minecraft AI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2363e6ff'/%3E%3Cpath d='M10 40 32 14l22 26-22 12z' fill='none' stroke='%23081018' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #080b14; color: #e6ebf5; font: 13px/1.5 system-ui, "Segoe UI", sans-serif; }
+  #viewport { position: fixed; inset: 0; }
+  #viewport canvas { display: block; }
+  .hud { position: fixed; pointer-events: none; z-index: 5; }
+  .panel { background: rgba(12, 18, 34, .78); border: 1px solid rgba(120, 150, 220, .22); border-radius: 12px; padding: 12px 14px; backdrop-filter: blur(10px); }
+  #top-right { top: 16px; right: 16px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: auto; }
+  #bottom-left { bottom: 16px; left: 16px; width: 320px; }
+  .help { color: #8b97ad; font-size: 11px; }
+  .help b { color: #dce6f7; }
+  button { border: 1px solid rgba(120, 150, 220, .3); background: rgba(12, 18, 34, .82); color: #dce6f7; border-radius: 9px; padding: 7px 10px; cursor: pointer; font: inherit; }
+  button:hover { border-color: #63e6ff; color: #63e6ff; }
+</style>
+</head>
+<body>
+<div id="viewport"></div>
+
+<div class="hud" id="top-right">
+  <a href="/" style="text-decoration:none;"><button type="button">← Control Deck</button></a>
+  <button id="btn-focus">Focus bot</button>
+  <button id="btn-top">Top view</button>
+  <button id="btn-cutaway">Cutaway: on</button>
+  <button id="btn-textures">Textures: on</button>
+  <button id="btn-fp">First person</button>
+  <button id="btn-reload">Reload</button>
+</div>
+
+<div class="hud" id="bottom-left">
+  <div class="panel help">
+    <b>Drag</b> look around &nbsp;·&nbsp; <b>WASD</b> fly &nbsp;·&nbsp; <b>Space / Shift</b> up / down<br>
+    <b>Scroll</b> speed &nbsp;·&nbsp; <b>First person</b> rides the bot &nbsp;·&nbsp; wire boxes = loaded chunks
+  </div>
+</div>
+
+<script src="world_state.js"></script>
+<script src="assets/blockStates.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>
